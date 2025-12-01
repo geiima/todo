@@ -4,8 +4,8 @@ import {TodoPage} from "../pages/TodoPage.js";
 let todoPage: TodoPage;
 
     test.beforeEach(async ({ page }) => {
-    await page.goto('https://todo-app.tallinn-learning.ee/');
     todoPage = new TodoPage(page);
+    await todoPage.open()
 });
 
     test('Create one todo item', async () => {
@@ -80,7 +80,7 @@ let todoPage: TodoPage;
     });
 
     test('Empty input does not add todo item', async () => {
-    await todoPage.addItem('')
-    await expect(todoPage.items).toHaveCount(0)
+        await todoPage.addItem('')
+        await expect(todoPage.items).toHaveCount(0)
     });
 
