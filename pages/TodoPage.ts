@@ -2,7 +2,7 @@ import {Locator, Page} from "@playwright/test";
 
 export class TodoPage {
     readonly URL = 'https://todo-app.tallinn-learning.ee/'
-    readonly page;
+    readonly page: Page
     readonly input: Locator
     readonly items: Locator
     readonly completedFilter: Locator
@@ -13,6 +13,7 @@ export class TodoPage {
     readonly deleteIcon: Locator
     readonly todoItems: Locator
     readonly deleteButton: Locator
+    readonly editInput: Locator
 
     constructor(page: Page) {
         this.page = page;
@@ -26,6 +27,7 @@ export class TodoPage {
         this.deleteIcon = page.getByRole('button', { name: '×' })
         this.todoItems = page.getByTestId('todo-item')
         this.deleteButton = page.getByTestId('todo-item-button')
+        this.editInput = page.getByTestId('text-input')
     }
 
    async open() {
@@ -66,10 +68,11 @@ export class TodoPage {
     }
 
     async renameItem(newText: string){
-        await this.todoItems.dblclick()
-        const input = this.todoItems.getByTestId('text-input')
-        await input.fill(newText)
-        await input.press('Enter')
+        const item = this.todoItems.first()
+        await item.dblclick()
+        const editField = item.getByTestId('text-input')
+        await editField.fill(newText)
+        await editField.press('Enter')
     }
 }
 
